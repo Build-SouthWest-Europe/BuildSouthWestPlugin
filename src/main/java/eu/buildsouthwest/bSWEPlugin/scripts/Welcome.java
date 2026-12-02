@@ -25,7 +25,7 @@ public class Welcome {
             .clickEvent(ClickEvent.runCommand("/warps"));
     private static final Component WARPS_BUILDER = Component.text("Warp Menu", NamedTextColor.GREEN).decorate(TextDecoration.BOLD)
             .hoverEvent(HoverEvent.showText(Component.text("Click me!", NamedTextColor.GREEN)))
-            .clickEvent(ClickEvent.runCommand("/warps"));
+            .clickEvent(ClickEvent.runCommand("/warp"));
     private static final Component DISCORD = Component.text("Discord Server", NamedTextColor.AQUA).decorate(TextDecoration.BOLD)
             .hoverEvent(HoverEvent.showText(Component.text("Click me!", NamedTextColor.AQUA)))
             .clickEvent(ClickEvent.openUrl("https://discord.com/invite/4wPxWXX5bs"));

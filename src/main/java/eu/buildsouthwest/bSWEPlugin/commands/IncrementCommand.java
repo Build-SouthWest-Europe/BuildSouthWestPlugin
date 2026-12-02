@@ -9,21 +9,28 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataType;
 
-public class IncrementCommand implements CommandExecutor {
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class IncrementCommand implements CommandExecutor, TabCompleter {
     private final BSWEPlugin plugin;
     private final CustomWand cusWand;
 
     private final NamespacedKey enableKey;
     private final NamespacedKey amountKey;
 
-    private final Component nonPlayer = Component.text("This command can only be run by a player.", NamedTextColor.RED);
-    private final Component checkStart = Component.text("Your current increment is ", NamedTextColor.GOLD);
+    private static final List<String> TOPICS = List.of("on", "off", "set", "check");
+
+    private final Component NONPLAYER = Component.text("This command can only be run by a player.", NamedTextColor.RED);
+    private final Component CHECKSTART = Component.text("Your current increment is ", NamedTextColor.GOLD);
     private final Component checkMiddle = Component.text(" and fastwand is ", NamedTextColor.GOLD);
     private final Component checkEnd = Component.text(".", NamedTextColor.GOLD);
-    private final Component none = Component.text("Please provide a number value", NamedTextColor.RED);
+    private final Component NONE = Component.text("Please provide a number value", NamedTextColor.RED);
     private final Component negative = Component.text("Please provide a number greater than 1", NamedTextColor.RED);
     private final Component newInc = Component.text("Your increment has been set to ", NamedTextColor.GOLD);
     private final Component notNumber = Component.text("Please provide a correct number", NamedTextColor.RED);
@@ -38,7 +45,7 @@ public class IncrementCommand implements CommandExecutor {
     @Override
     public boolean onCommand(CommandSender cs, Command cm, String label, String[] args){
         if (!(cs instanceof Player pl)) {
-            cs.sendMessage(nonPlayer);
+            cs.sendMessage(NONPLAYER);
             return true;
         }
 
@@ -67,7 +74,7 @@ public class IncrementCommand implements CommandExecutor {
             state = Component.text("disabled", NamedTextColor.RED);
         }
 
-        pl.sendMessage(checkStart
+        pl.sendMessage(CHECKSTART
                 .append(Component.text(cusWand.getCustomWantIncrement(pl), NamedTextColor.GREEN).decorate(TextDecoration.BOLD))
                 .append(checkMiddle)
                 .append(state)
@@ -83,7 +90,7 @@ public class IncrementCommand implements CommandExecutor {
         String amountString;
 
         if(args[0] == null){
-            pl.sendMessage(none);
+            pl.sendMessage(NONE);
             return;
         }
         else if(args.length == 1){
@@ -106,5 +113,16 @@ public class IncrementCommand implements CommandExecutor {
         catch(NumberFormatException nfe){
             pl.sendMessage(notNumber);
         }
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String label, String[] args) {
+        if (args.length == 1) {
+            String partial = args[0].toLowerCase();
+            return TOPICS.stream()
+                    .filter(topic -> topic.startsWith(partial))
+                    .collect(Collectors.toList());
+        }
+        return Collections.emptyList();
     }
 }
