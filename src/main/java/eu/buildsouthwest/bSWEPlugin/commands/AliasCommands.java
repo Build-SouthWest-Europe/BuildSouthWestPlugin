@@ -23,7 +23,6 @@ public class AliasCommands implements CommandExecutor {
             case "builder" -> handleButil(pl);
             case "c" -> handleButil(pl);
             case "bn" -> handleBanner(pl);
-            case "plugins" -> handlePlugins(pl);
             case "link" -> handleLink(pl);
             case "discordlink" -> handleLink(pl);
             case "iblink" -> handleLink(pl);
@@ -56,20 +55,6 @@ public class AliasCommands implements CommandExecutor {
 
     private boolean handleBanner(Player pl){
         pl.performCommand("banner");
-        return true;
-    }
-
-    private boolean handlePlugins(Player pl){
-        pl.sendMessage(Component.text("Plugins (5): ")
-                .append(Component.text("Never", NamedTextColor.GREEN))
-                .append(Component.text(", "))
-                .append(Component.text("Gonna", NamedTextColor.GREEN))
-                .append(Component.text(", "))
-                .append(Component.text("Give", NamedTextColor.GREEN))
-                .append(Component.text(", "))
-                .append(Component.text(" You", NamedTextColor.GREEN))
-                .append(Component.text(", "))
-                .append(Component.text("Up", NamedTextColor.GREEN)));
         return true;
     }
 
