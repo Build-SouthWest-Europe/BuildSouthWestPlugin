@@ -14,6 +14,7 @@ import org.bukkit.entity.Player;
 
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.List;
 
@@ -25,7 +26,7 @@ public class Welcome {
             .clickEvent(ClickEvent.runCommand("/warps"));
     private static final Component WARPS_BUILDER = Component.text("Warp Menu", NamedTextColor.GREEN).decorate(TextDecoration.BOLD)
             .hoverEvent(HoverEvent.showText(Component.text("Click me!", NamedTextColor.GREEN)))
-            .clickEvent(ClickEvent.runCommand("/warp"));
+            .clickEvent(ClickEvent.runCommand("/warps"));
     private static final Component DISCORD = Component.text("Discord Server", NamedTextColor.AQUA).decorate(TextDecoration.BOLD)
             .hoverEvent(HoverEvent.showText(Component.text("Click me!", NamedTextColor.AQUA)))
             .clickEvent(ClickEvent.openUrl("https://discord.com/invite/4wPxWXX5bs"));
@@ -55,14 +56,18 @@ public class Welcome {
         PlayerInventory inv = pl.getInventory();
 
         ItemStack ns = new ItemStack(Material.NETHER_STAR);
-        ns.getItemMeta().customName(Component.text("Teleport", NamedTextColor.GREEN).decorate(TextDecoration.BOLD));
-        List<Component> nsList = List.of(Component.text("Use me to visit any location in Iberia.", NamedTextColor.GRAY));
-        ns.lore(nsList);
+        ItemMeta nsMeta = ns.getItemMeta();
+
+        nsMeta.customName(Component.text("Teleport", NamedTextColor.GREEN).decorate(TextDecoration.BOLD));
+        ns.setItemMeta(nsMeta);
+        ns.lore(List.of(Component.text("Use me to visit any location in Iberia.", NamedTextColor.GRAY)));
 
         ItemStack cy = new ItemStack(Material.CLAY_BALL);
-        ns.getItemMeta().customName(Component.text("Teleport", NamedTextColor.GREEN).decorate(TextDecoration.BOLD));
-        List<Component> cyList = List.of(Component.text("Find out more about the project", NamedTextColor.GRAY));
-        cy.lore(cyList);
+        ItemMeta cyMeta = cy.getItemMeta();
+
+        cyMeta.customName(Component.text("Teleport", NamedTextColor.GREEN).decorate(TextDecoration.BOLD));
+        cy.setItemMeta(cyMeta);
+        cy.lore(List.of(Component.text("Find out more about the project", NamedTextColor.GRAY)));
 
         inv.clear();
         inv.setItem(0, ns);
@@ -181,7 +186,7 @@ public class Welcome {
                 .append(WARPS_BUILDER)
                 .append(Component.text("!", NamedTextColor.GOLD))
                 .appendNewline()
-                .append(Component.text("==========================================", NamedTextColor.GOLD).decorate(TextDecoration.BOLD).decorate(TextDecoration.STRIKETHROUGH))
+                .append(Component.text("==========================================", NamedTextColor.GOLD))
                 .appendNewline()
                 .append(Component.text("--NEW--", NamedTextColor.GOLD).decorate(TextDecoration.BOLD))
                 .appendNewline()
