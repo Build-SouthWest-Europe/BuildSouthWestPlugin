@@ -21,13 +21,12 @@ public class Commands {
         plugin.getCommand("builder").setExecutor(new AliasCommands());
         plugin.getCommand("c").setExecutor(new AliasCommands());
         plugin.getCommand("bn").setExecutor(new AliasCommands());
-        plugin.getCommand("plugins").setExecutor(new AliasCommands());
         plugin.getCommand("link").setExecutor(new AliasCommands());
         plugin.getCommand("discordlink").setExecutor(new AliasCommands());
-        plugin.getCommand("iblink").setExecutor(new AliasCommands());
+        plugin.getCommand("swlink").setExecutor(new AliasCommands());
         plugin.getCommand("unlink").setExecutor(new AliasCommands());
         plugin.getCommand("discordunlink").setExecutor(new AliasCommands());
-        plugin.getCommand("ibunlink").setExecutor(new AliasCommands());
+        plugin.getCommand("swunlink").setExecutor(new AliasCommands());
         plugin.getCommand("debugstick").setExecutor(new AliasCommands());
         plugin.getCommand("dstick").setExecutor(new AliasCommands());
         plugin.getCommand("blockwand").setExecutor(new AliasCommands());

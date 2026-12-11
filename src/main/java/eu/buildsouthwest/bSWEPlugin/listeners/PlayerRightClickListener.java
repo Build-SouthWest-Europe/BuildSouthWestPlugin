@@ -26,19 +26,33 @@ public class PlayerRightClickListener implements Listener {
         ItemStack it = ev.getItem();
 
         if(it == null) return;
-        if(it.getType() != Material.NETHER_STAR || it.getType() != Material.CLAY_BALL) return;
+        if(it.getType() != Material.NETHER_STAR && it.getType() != Material.CLAY_BALL) return;
         ItemMeta itMeta = it.getItemMeta();
 
         if(itMeta == null || !itMeta.hasDisplayName()) return;
         String itName = PlainTextComponentSerializer.plainText().serialize(itMeta.displayName());
 
+        switch(it.getType()){
+            case NETHER_STAR -> {
+                if(itName.equals("Teleport")){
+                    ev.setCancelled(true);
+                    ev.getPlayer().performCommand("warp");
+                }
+            }
+            case CLAY_BALL -> {
+                if(itName.equals("Discord")) {
+                    ev.setCancelled(true);
+                    ev.getPlayer().performCommand("discord");
+                }
+            }
+        }
         if(it.getType() == Material.NETHER_STAR && itName.equals("Teleport")){
             ev.setCancelled(true);
-            ev.getPlayer().performCommand("warps");
+            ev.getPlayer().performCommand("/warps");
         }
         else if(it.getType() == Material.CLAY_BALL && itName.equals("Join the Discord")){
             ev.setCancelled(true);
-            ev.getPlayer().performCommand("discord");
+            ev.getPlayer().performCommand("/discord");
         }
     }
 

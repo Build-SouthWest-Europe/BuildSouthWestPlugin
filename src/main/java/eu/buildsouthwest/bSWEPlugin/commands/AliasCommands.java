@@ -25,10 +25,10 @@ public class AliasCommands implements CommandExecutor {
             case "bn" -> handleBanner(pl);
             case "link" -> handleLink(pl);
             case "discordlink" -> handleLink(pl);
-            case "iblink" -> handleLink(pl);
+            case "swlink" -> handleLink(pl);
             case "unlink" -> handleUnlink(pl);
             case "discordunlink" -> handleUnlink(pl);
-            case "ibunlink" -> handleUnlink(pl);
+            case "swunlink" -> handleUnlink(pl);
             case "debugstick" -> handleStick(pl);
             case "dstick" -> handleStick(pl);
             case "blockwand" -> handleStick(pl);

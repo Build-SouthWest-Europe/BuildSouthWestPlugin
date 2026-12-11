@@ -65,7 +65,7 @@ public class Welcome {
         ItemStack cy = new ItemStack(Material.CLAY_BALL);
         ItemMeta cyMeta = cy.getItemMeta();
 
-        cyMeta.customName(Component.text("Teleport", NamedTextColor.GREEN).decorate(TextDecoration.BOLD));
+        cyMeta.customName(Component.text("Discord", NamedTextColor.GREEN).decorate(TextDecoration.BOLD));
         cy.setItemMeta(cyMeta);
         cy.lore(List.of(Component.text("Find out more about the project", NamedTextColor.GRAY)));
 
