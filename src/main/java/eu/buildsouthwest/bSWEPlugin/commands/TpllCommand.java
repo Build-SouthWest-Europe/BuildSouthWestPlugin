@@ -23,7 +23,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 public class TpllCommand implements CommandExecutor {
     private final Component NONPLAYER = Component.text("This command can only be run by a player.", NamedTextColor.RED);
     private final Component USAGE = Component.text("Usage: /tpll <latitude> <longitude>", NamedTextColor.WHITE);
-    private final Component OUTSIDE = Component.text("The location is outside of the trial zones, you currently only have permission to use /tpll for your builder application.", NamedTextColor.RED);
+    private final Component OUTSIDE = Component.text("The location is outside of the allowed build zones, you do not have permission to travel outside this team region.", NamedTextColor.RED);
 
     private JavaPlugin plugin;
 
@@ -85,7 +85,7 @@ public class TpllCommand implements CommandExecutor {
         }
 
         Location destinationLoc = new Location(pl.getWorld(), x, pl.getY(), z);
-        if(RegionService.isTrialRegion(destinationLoc)) forwardCommand(pl, args);
+        if(RegionService.isBuildRegion(destinationLoc)) forwardCommand(pl, args);
         else pl.sendMessage(OUTSIDE);
 
         return true;

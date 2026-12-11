@@ -19,14 +19,14 @@ public final class BSWEPlugin extends JavaPlugin {
     private CustomWand cusWand;
     private Commands commands;
 
-    public static StateFlag TRIAL_FLAG;
+    public static StateFlag BUILD_FLAG;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
 
         this.welcome = new Welcome(this);
-        this.regionService = new RegionService(this, TRIAL_FLAG);
+        this.regionService = new RegionService(this, BUILD_FLAG);
         this.cusWand = new CustomWand(this);
         this.commands = new Commands(this);
 
@@ -35,7 +35,7 @@ public final class BSWEPlugin extends JavaPlugin {
         cusWand.init();
         commands.init();
 
-        Bukkit.getPluginManager().registerEvents(new PlayerTeleportListener(this, new RegionService(this, TRIAL_FLAG)), this);
+        Bukkit.getPluginManager().registerEvents(new PlayerTeleportListener(this, new RegionService(this, BUILD_FLAG)), this);
     }
 
     @Override
@@ -43,17 +43,17 @@ public final class BSWEPlugin extends JavaPlugin {
         FlagRegistry reg = WorldGuard.getInstance().getFlagRegistry();
 
         try{
-            StateFlag trialFlag = new StateFlag("TrialRegion", false);
-            reg.register(trialFlag);
-            TRIAL_FLAG = trialFlag;
+            StateFlag buildFlag = new StateFlag("BuildRegion", false);
+            reg.register(buildFlag);
+            BUILD_FLAG = buildFlag;
         }
         catch(FlagConflictException fce){
-            Flag<?> existingFlag = reg.get("TrialRegion");
+            Flag<?> existingFlag = reg.get("BuildRegion");
             if(existingFlag instanceof StateFlag){
-                TRIAL_FLAG = (StateFlag) existingFlag;
+                BUILD_FLAG = (StateFlag) existingFlag;
             }
             else {
-                this.getLogger().warning("Warning! Another plugin has already claimed the custom flag 'TrialRegion'");
+                this.getLogger().warning("Warning! Another plugin has already claimed the custom flag 'BuildRegion'");
             }
         }
     }

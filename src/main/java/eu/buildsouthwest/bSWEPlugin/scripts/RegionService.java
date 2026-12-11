@@ -16,11 +16,11 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public class RegionService {
     private final JavaPlugin plugin;
-    private static StateFlag TRIAL_FLAG;
+    private static StateFlag BUILD_FLAG;
 
     public RegionService(JavaPlugin plugin, StateFlag trial) {
         this.plugin = plugin;
-        TRIAL_FLAG = trial;
+        BUILD_FLAG = trial;
     }
 
     public RegionService(JavaPlugin plugin) {
@@ -41,10 +41,10 @@ public class RegionService {
         return false;
     }
 
-    public static boolean isTrialRegion(Location loc){
+    public static boolean isBuildRegion(Location loc){
         RegionContainer cont = WorldGuard.getInstance().getPlatform().getRegionContainer();
         RegionQuery qry = cont.createQuery();
-        StateFlag.State state = qry.queryState(BukkitAdapter.adapt(loc), null, TRIAL_FLAG);
+        StateFlag.State state = qry.queryState(BukkitAdapter.adapt(loc), null, BUILD_FLAG);
 
         return state == StateFlag.State.ALLOW;
     }
