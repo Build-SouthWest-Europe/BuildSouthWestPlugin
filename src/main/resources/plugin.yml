@@ -39,17 +39,13 @@ commands:
     description: Open the banner creation menu
     usage: /bn
 
-  plugins:
-    description: List what plugins make our server possible.
-    usage: /plugins
-
   link:
     description: Link your discord account to start participating in BTE SouthWest Europe.
     usage: /link
   discordlink:
     description: Link your discord account to start participating in BTE SouthWest Europe.
     usage: /discordlink
-  iblink:
+  swlink:
     description: Link your discord account to start participating in BTE SouthWest Europe.
     usage: /iblink
 
@@ -59,7 +55,7 @@ commands:
   discordunlink:
     description: Disconnect your Minecraft acount from its associated Discord account.
     usage: /discordunlink
-  ibunlink:
+  swunlink:
     description: Disconnect your Minecraft acount from its associated Discord account.
     usage: /ibunlink
 

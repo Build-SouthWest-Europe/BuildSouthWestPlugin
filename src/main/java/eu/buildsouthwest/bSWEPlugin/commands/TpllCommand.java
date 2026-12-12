@@ -36,16 +36,6 @@ public class TpllCommand implements CommandExecutor {
             return true;
         }
 
-        if(pl.hasPermission("t+-.tpll")){
-            forwardCommand(pl, args);
-            return true;
-        }
-
-        if(!pl.hasPermission("tpll.trial")){
-            pl.sendMessage(USAGE);
-            return true;
-        }
-
         // Adapted from TerraPlusMinus (https://github.com/BTE-Germany/TerraPlusMinus/)
         // Copyright (c) 2026 BTE Germany
         // Licensed under the MIT License
