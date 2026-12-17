@@ -32,18 +32,10 @@ public class Commands {
         plugin.getCommand("blockwand").setExecutor(new AliasCommands());
         plugin.getCommand("hide").setExecutor(new AliasCommands());
         plugin.getCommand("show").setExecutor(new AliasCommands());
+        plugin.getCommand("lobby").setExecutor(new AliasCommands());
+//        plugin.getCommand("help").setExecutor(new HelpCommand());
 
         plugin.getCommand("tpll").setExecutor(new TpllCommand(plugin));
-
-        CommandMap cmdMap = Bukkit.getServer().getCommandMap();
-        HelpCommand helpCmd = new HelpCommand();
-
-        Command exists = cmdMap.getCommand("help");
-        if (exists != null) {
-            exists.unregister(cmdMap);
-        }
-        cmdMap.register("bsweplugin", helpCmd);
-
         plugin.getCommand("increment").setExecutor(new IncrementCommand(plugin, new CustomWand(plugin)));
     }
 

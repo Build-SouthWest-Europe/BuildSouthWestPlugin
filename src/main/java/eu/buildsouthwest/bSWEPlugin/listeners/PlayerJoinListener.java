@@ -32,7 +32,7 @@ public class PlayerJoinListener implements Listener {
         if(pl.hasPlayedBefore()){
             ev.joinMessage(Component.text(pl.getName(), NamedTextColor.YELLOW).decorate(TextDecoration.BOLD)
                 .append(Component.text(" joined the server!", NamedTextColor.YELLOW)));
-            if(pl.hasPermission("custom.noclear")){
+            if(pl.hasPermission("sweu.build")){
                 Welcome.builderPlayer(pl);
             }
             else{
@@ -50,21 +50,13 @@ public class PlayerJoinListener implements Listener {
 //                .serialize(pl.displayName()))){
 //            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "nick " + pl.getName() + " off");
 //        }
+        if(!pl.hasPermission("sweu.build.inventory")){
+            Welcome.cleanInv(pl);
+        }
 
-        Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            Location loc = pl.getLocation();
-            if(regServ.isInRegion(loc, "lobby")){
-                if(!pl.hasPermission("creative.in.spawn") && !pl.hasPermission("saveInventory.in.spawn")){
-                    Welcome.cleanInv(pl);
-                }
-
-                if(!pl.getGameMode().equals(GameMode.ADVENTURE)){
-                    pl.setGameMode(GameMode.ADVENTURE);
-                }
-            }
-            else if(pl.getGameMode().equals(GameMode.ADVENTURE)){
-                pl.setGameMode(GameMode.CREATIVE);
-            }
-        }, 1L);
+        if(pl.getGameMode().equals(GameMode.SPECTATOR) && !pl.hasPermission("sweu.build.creative")) {
+            plugin.getLogger().info("Player is changing to creative mode");
+            pl.setGameMode(GameMode.CREATIVE);
+        }
     }
 }

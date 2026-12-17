@@ -116,7 +116,6 @@ public class Welcome {
                 .append(Component.text("Minecraft Bedrock is incompatible with most's BTE servers and won't load the world", NamedTextColor.RED));
 
         pl.sendMessage(message);
-        cleanInv(pl);
     }
 
     public static void newPlayer(Player pl){
@@ -162,7 +161,6 @@ public class Welcome {
                 .append(Component.text("Minecraft Bedrock is incompatible with most's BTE servers", NamedTextColor.RED));;
 
         pl.sendMessage(message);
-        cleanInv(pl);
     }
 
     public static void builderPlayer(Player pl){

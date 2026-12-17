@@ -22,6 +22,9 @@ commands:
   welcomemessage:
     description: Print to chat all the welcome messages
     usage: /welcomemessage
+  lobby:
+    description: Move back to the server lobby
+    usage: /lobby
 
   time:
     description: Change your personal in-game time
@@ -86,6 +89,12 @@ commands:
     usage: /tpll <latitude> <longitude> [height]
 
 permissions:
-  tpll.trial:
-    description: ""
+  sweu.build.builder:
+    description: "Player is understood as a builder by this plugin"
+    default: op
+  sweu.build.inventory:
+    description: "Allow builders to keep their inventory"
+    default: op
+  sweu.build.creative:
+    description: "Allow builders to spawn already in creative"
     default: op

@@ -1,15 +1,5 @@
 package eu.buildsouthwest.bSWEPlugin.commands;
 
-import com.sk89q.worldguard.protection.flags.StateFlag;
-import de.btegermany.terraplusminus.gen.RealWorldGenerator;
-import eu.buildsouthwest.bSWEPlugin.scripts.RegionService;
-import net.buildtheearth.terraminusminus.generator.EarthGeneratorSettings;
-import net.buildtheearth.terraminusminus.projection.GeographicProjection;
-import net.buildtheearth.terraminusminus.projection.OutOfProjectionBoundsException;
-import net.buildtheearth.terraminusminus.util.geo.CoordinateParseUtils;
-import net.buildtheearth.terraminusminus.util.geo.LatLng;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -19,6 +9,16 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.generator.ChunkGenerator;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import de.btegermany.terraplusminus.gen.RealWorldGenerator;
+import eu.buildsouthwest.bSWEPlugin.scripts.RegionService;
+import net.buildtheearth.terraminusminus.generator.EarthGeneratorSettings;
+import net.buildtheearth.terraminusminus.projection.GeographicProjection;
+import net.buildtheearth.terraminusminus.projection.OutOfProjectionBoundsException;
+import net.buildtheearth.terraminusminus.util.geo.CoordinateParseUtils;
+import net.buildtheearth.terraminusminus.util.geo.LatLng;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 
 public class TpllCommand implements CommandExecutor {
     private final Component NONPLAYER = Component.text("This command can only be run by a player.", NamedTextColor.RED);

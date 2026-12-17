@@ -34,6 +34,7 @@ public class AliasCommands implements CommandExecutor {
             case "blockwand" -> handleStick(pl);
             case "hide" -> handleHide(pl);
             case "show" -> handleShow(pl);
+            case "lobby" -> handleLobby(pl);
             default -> false;
         };
     }
@@ -75,13 +76,16 @@ public class AliasCommands implements CommandExecutor {
 
     private boolean handleHide(Player pl){
         pl.performCommand("vanish on");
-        pl.performCommand("dynmap hide");
         return true;
     }
 
     private boolean handleShow(Player pl){
         pl.performCommand("vanish off");
-        pl.performCommand("dynmap show");
+        return true;
+    }
+
+    private boolean handleLobby(Player pl){
+        pl.performCommand("/server lobby");
         return true;
     }
 }
